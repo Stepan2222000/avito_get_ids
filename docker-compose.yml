@@ -1,0 +1,23 @@
+services:
+  avito-runner:
+    build: .
+    image: avito_runner
+    container_name: avito_runner
+    restart: unless-stopped
+    environment:
+      SELLER_CONTROLLER_INTERVAL_SECONDS: "3600"
+      SELLER_PARSER_CONCURRENCY: "10"
+      PLAYWRIGHT_DISPLAY_BASE: "200"
+      PLAYWRIGHT_SCREEN_SPEC: "1280x720x24"
+      SELLER_PARSER_RESULTS_DIR: "/data/results"
+      SELLER_CONTROLLER_LOG_DIR: "/data/logs"
+      SELLER_CONTROLLER_STATE_DIR: "/data/state"
+      SELLER_PARSER_LINKS_FILE: "/app/links.txt"
+      SELLER_PARSER_PROXIES_FILE: "/app/proxies.txt"
+    volumes:
+      - ./links.txt:/app/links.txt:ro
+      - ./proxies.txt:/app/proxies.txt:ro
+      - ./results:/app/results
+      - ./docker_results:/data/results
+      - ./docker_logs:/data/logs
+      - ./docker_state:/data/state
